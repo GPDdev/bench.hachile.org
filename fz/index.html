@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-Hant" data-locale="fz">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="基於 LiveBench 2.0 公開評測，比較主流大語言模型的多維表現。">
+  <meta name="theme-color" content="#ffffff">
+  <title>大模型能力排行榜 | Hachile Bench</title>
+  <link rel="canonical" href="https://bench.hachile.org/fz/">
+  <link rel="alternate" hreflang="zh-CN" href="https://bench.hachile.org/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://bench.hachile.org/fz/">
+  <link rel="alternate" hreflang="en" href="https://bench.hachile.org/en/">
+  <link rel="alternate" hreflang="ja" href="https://bench.hachile.org/ja/">
+  <link rel="alternate" hreflang="ko" href="https://bench.hachile.org/ko/">
+  <link rel="alternate" hreflang="de" href="https://bench.hachile.org/de/">
+  <link rel="alternate" hreflang="fr" href="https://bench.hachile.org/fr/">
+  <link rel="alternate" hreflang="it" href="https://bench.hachile.org/it/">
+  <link rel="alternate" hreflang="x-default" href="https://bench.hachile.org/">
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    try {
+      if (localStorage.getItem('bench-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="/styles.css?v=lang1">
+  <link rel="stylesheet" href="/views.css">
+  <link rel="stylesheet" href="/responsive.css?v=lang1">
+  <link rel="stylesheet" href="/languages.css">
+  <script type="module" src="/src/app.js?v=lang1"></script>
+</head>
+<body>
+  <a href="#main" class="skip">跳到主要內容</a>
+  <header class="topbar">
+    <div class="wrap top-inner">
+      <a class="brand" href="#leaderboard" aria-label="Hachile Bench">
+        <img src="/assets/mark.svg" width="39" height="39" alt="">Hachile Bench
+      </a>
+      <nav aria-label="主導航">
+        <a href="#leaderboard" aria-current="page">模型榜單</a>
+        <a href="#compare">模型對比<span id="nav-count" hidden></span></a>
+        <a href="#lab">評測實驗室</a>
+        <a href="#method">評測說明</a>
+      </nav>
+      <div class="utilities">
+        <details id="languages">
+          <summary aria-label="切換語言" title="切換語言"><svg aria-hidden="true" class="ico"><use href="/assets/icons.svg?v=lang1#globe"/></svg><span>繁體中文</span><svg aria-hidden="true" class="ico"><use href="/assets/icons.svg?v=lang1#chevron-down"/></svg></summary>
+          <div><a href="/" lang="zh-CN" hreflang="zh-CN">简体中文</a>
+            <a href="/fz/" lang="zh-Hant" hreflang="zh-Hant" aria-current="true">繁體中文</a>
+            <a href="/en/" lang="en" hreflang="en">English</a>
+            <a href="/ja/" lang="ja" hreflang="ja">日本語</a>
+            <a href="/ko/" lang="ko" hreflang="ko">한국어</a>
+            <a href="/de/" lang="de" hreflang="de">Deutsch</a>
+            <a href="/fr/" lang="fr" hreflang="fr">Français</a>
+            <a href="/it/" lang="it" hreflang="it">Italiano</a></div>
+        </details>
+        <button id="theme" class="icon-button" aria-label="切換到深色模式" title="切換到深色模式"><svg class="ico"><use href="/assets/icons.svg?v=lang1#moon"/></svg></button>
+        <span class="separator"></span>
+        <a class="icon-button" href="https://github.com/GPDdev/bench.hachile.org" target="_blank" rel="noopener noreferrer" aria-label="檢視 GitHub 原始碼" title="GitHub"><img class="mono-logo" src="/assets/github.svg" width="22" height="22" alt=""></a>
+      </div>
+      <div id="unigun"></div>
+    </div>
+  </header>
+  <main id="main">
+    <section id="leaderboard" class="view" aria-labelledby="board-title">
+      <div class="hero">
+        <canvas id="landscape" aria-hidden="true"></canvas>
+        <div class="wrap hero-content">
+          <h1 id="board-title">大模型能力排行榜</h1>
+          <p>基於 <a href="https://livebench.ai/" target="_blank" rel="noopener noreferrer">LiveBench 2.0<svg aria-hidden="true" class="ico"><use href="/assets/icons.svg#arrow-up-right"/></svg></a> 公開評測，<br class="phone-break">比較主流大語言模型的多維表現。</p>
+          <div class="facts" id="facts"></div>
+        </div>
+      </div>
+      <div class="wrap board-area">
+        <div class="toolbar">
+          <div class="segments" id="scopes" role="group" aria-label="選擇模型範圍">
+            <button data-scope="all" aria-pressed="true">全部模型</button>
+            <button data-scope="open" aria-pressed="false">開放權重</button>
+            <button data-scope="stars" aria-pressed="false"><svg class="ico"><use href="/assets/icons.svg?v=lang1#star"/></svg>我的收藏</button>
+          </div>
+          <div class="actions">
+            <label class="search-box"><svg class="ico"><use href="/assets/icons.svg?v=lang1#search"/></svg><input id="search" type="search" aria-label="搜尋模型或機構" placeholder="搜尋模型或機構" autocomplete="off" maxlength="100"><kbd>/</kbd></label>
+            <button class="control" id="filter" aria-haspopup="dialog"><svg class="ico"><use href="/assets/icons.svg?v=lang1#list-filter"/></svg>篩選</button>
+            <button class="control" id="weight" aria-haspopup="dialog"><svg class="ico"><use href="/assets/icons.svg?v=lang1#sliders-horizontal"/></svg>權重設定</button>
+            <button class="control download" id="download" title="匯出篩選結果為 CSV" aria-label="匯出篩選結果為 CSV"><svg class="ico"><use href="/assets/icons.svg?v=lang1#download"/></svg></button>
+          </div>
+        </div>
+        <div id="filters" class="applied" hidden></div>
+        <div class="ranking panel">
+          <div id="mobile-sort">
+            <label for="sort-select">排序依據</label>
+            <select id="sort-select"></select>
+            <button id="order" class="text-button"></button>
+          </div>
+          <div id="ranking-table">
+            <p class="loading" role="status">正在讀取評測資料…</p>
+          </div>
+          <div id="pagination" class="pagination" hidden></div>
+        </div>
+        <div class="attribution">
+          <span>資料來自 <a href="https://livebench.ai/" target="_blank" rel="noopener noreferrer">LiveBench</a>，按 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> 許可整理。分數越高，表現越好。</span>
+          <a href="#method">檢視評分方法 <svg class="ico"><use href="/assets/icons.svg?v=lang1#arrow-right"/></svg></a>
+        </div>
+      </div>
+    </section>
+    <section id="compare" class="wrap view inner" hidden aria-label="模型對比"></section>
+    <section id="lab" class="wrap view inner" hidden aria-label="評測實驗室"></section>
+    <section id="method" class="wrap view inner" hidden aria-label="評測說明"></section>
+    <noscript><a href="/data/livebench.json">請啟用 JavaScript，或下載榜單資料。</a></noscript>
+  </main>
+  <footer>
+    <details class="wrap privacy">
+      <summary>評測使用說明與隱私<svg aria-hidden="true" class="ico"><use href="/assets/icons.svg?v=lang1#chevron-down"/></svg></summary>
+      <p>榜單反映指定題集和版本下的表現。調整權重會改變排序，自測結果也可能隨模型版本和提示變化。選擇模型時，請用實際任務複核。</p>
+      <p>訪客收藏僅儲存在此瀏覽器。登入 UniGun 後只同步收藏的模型編號，原有收藏可手動匯入。退出本站後恢復訪客收藏。</p>
+      <p>自測在本地評分，答案不會上傳。瀏覽器儲存主題、訪客收藏及每種語言最近 30 次自測，可逐條刪除記錄或清除站點資料。清除本機資料不會移除賬號收藏。請勿貼上金鑰或個人資訊。</p>
+      <p>發給外部模型的內容由相應服務處理。引用公開成績時請保留來源、許可和修改說明。</p>
+    </details>
+    <div class="wrap footer-inner">
+      <span>© 2026 GPDdev</span>
+      <a href="https://github.com/GPDdev/bench.hachile.org/issues" target="_blank" rel="noopener noreferrer">反饋問題</a>
+    </div>
+  </footer>
+  <aside id="tray" class="compare-tray" aria-label="已選模型" hidden></aside>
+  <dialog id="modal" aria-labelledby="dialog-title"></dialog>
+  <div class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

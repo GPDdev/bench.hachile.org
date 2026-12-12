@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="it" data-locale="it">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Confronta i modelli linguistici in sette ambiti con i risultati di LiveBench 2.0.">
+  <meta name="theme-color" content="#ffffff">
+  <title>Classifica dei modelli IA | Hachile Bench</title>
+  <link rel="canonical" href="https://bench.hachile.org/it/">
+  <link rel="alternate" hreflang="zh-CN" href="https://bench.hachile.org/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://bench.hachile.org/fz/">
+  <link rel="alternate" hreflang="en" href="https://bench.hachile.org/en/">
+  <link rel="alternate" hreflang="ja" href="https://bench.hachile.org/ja/">
+  <link rel="alternate" hreflang="ko" href="https://bench.hachile.org/ko/">
+  <link rel="alternate" hreflang="de" href="https://bench.hachile.org/de/">
+  <link rel="alternate" hreflang="fr" href="https://bench.hachile.org/fr/">
+  <link rel="alternate" hreflang="it" href="https://bench.hachile.org/it/">
+  <link rel="alternate" hreflang="x-default" href="https://bench.hachile.org/">
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    try {
+      if (localStorage.getItem('bench-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="/styles.css?v=lang1">
+  <link rel="stylesheet" href="/views.css">
+  <link rel="stylesheet" href="/responsive.css?v=lang1">
+  <link rel="stylesheet" href="/languages.css">
+  <script type="module" src="/src/app.js?v=lang1"></script>
+</head>
+<body>
+  <a href="#main" class="skip">Vai al contenuto</a>
+  <header class="topbar">
+    <div class="wrap top-inner">
+      <a class="brand" href="#leaderboard" aria-label="Hachile Bench">
+        <img src="/assets/mark.svg" width="39" height="39" alt="">Hachile Bench
+      </a>
+      <nav aria-label="Navigazione principale">
+        <a href="#leaderboard" aria-current="page">Classifica</a>
+        <a href="#compare">Confronto<span id="nav-count" hidden></span></a>
+        <a href="#lab">Laboratorio</a>
+        <a href="#method">Metodo</a>
+      </nav>
+      <div class="utilities">
+        <details id="languages">
+          <summary aria-label="Cambia lingua" title="Cambia lingua"><svg aria-hidden="true" class="ico"><use href="/assets/icons.svg?v=lang1#globe"/></svg><span>Italiano</span><svg aria-hidden="true" class="ico"><use href="/assets/icons.svg?v=lang1#chevron-down"/></svg></summary>
+          <div><a href="/" lang="zh-CN" hreflang="zh-CN">简体中文</a>
+            <a href="/fz/" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a>
+            <a href="/en/" lang="en" hreflang="en">English</a>
+            <a href="/ja/" lang="ja" hreflang="ja">日本語</a>
+            <a href="/ko/" lang="ko" hreflang="ko">한국어</a>
+            <a href="/de/" lang="de" hreflang="de">Deutsch</a>
+            <a href="/fr/" lang="fr" hreflang="fr">Français</a>
+            <a href="/it/" lang="it" hreflang="it" aria-current="true">Italiano</a></div>
+        </details>
+        <button id="theme" class="icon-button" aria-label="Attiva modalità scura" title="Attiva modalità scura"><svg class="ico"><use href="/assets/icons.svg?v=lang1#moon"/></svg></button>
+        <span class="separator"></span>
+        <a class="icon-button" href="https://github.com/GPDdev/bench.hachile.org" target="_blank" rel="noopener noreferrer" aria-label="Vedi il codice su GitHub" title="GitHub"><img class="mono-logo" src="/assets/github.svg" width="22" height="22" alt=""></a>
+      </div>
+      <div id="unigun"></div>
+    </div>
+  </header>
+  <main id="main">
+    <section id="leaderboard" class="view" aria-labelledby="board-title">
+      <div class="hero">
+        <canvas id="landscape" aria-hidden="true"></canvas>
+        <div class="wrap hero-content">
+          <h1 id="board-title">Classifica dei modelli IA</h1>
+          <p>Confronta i modelli linguistici in sette ambiti con i risultati di <a href="https://livebench.ai/" target="_blank" rel="noopener noreferrer">LiveBench 2.0<svg aria-hidden="true" class="ico"><use href="/assets/icons.svg#arrow-up-right"/></svg></a>.</p>
+          <div class="facts" id="facts"></div>
+        </div>
+      </div>
+      <div class="wrap board-area">
+        <div class="toolbar">
+          <div class="segments" id="scopes" role="group" aria-label="Selezione dei modelli">
+            <button data-scope="all" aria-pressed="true">Tutti</button>
+            <button data-scope="open" aria-pressed="false">Pesi aperti</button>
+            <button data-scope="stars" aria-pressed="false"><svg class="ico"><use href="/assets/icons.svg?v=lang1#star"/></svg>Preferiti</button>
+          </div>
+          <div class="actions">
+            <label class="search-box"><svg class="ico"><use href="/assets/icons.svg?v=lang1#search"/></svg><input id="search" type="search" aria-label="Modello o fornitore" placeholder="Modello o fornitore" autocomplete="off" maxlength="100"><kbd>/</kbd></label>
+            <button class="control" id="filter" aria-haspopup="dialog"><svg class="ico"><use href="/assets/icons.svg?v=lang1#list-filter"/></svg>Filtri</button>
+            <button class="control" id="weight" aria-haspopup="dialog"><svg class="ico"><use href="/assets/icons.svg?v=lang1#sliders-horizontal"/></svg>Pesi</button>
+            <button class="control download" id="download" title="Esporta risultati in CSV" aria-label="Esporta risultati in CSV"><svg class="ico"><use href="/assets/icons.svg?v=lang1#download"/></svg></button>
+          </div>
+        </div>
+        <div id="filters" class="applied" hidden></div>
+        <div class="ranking panel">
+          <div id="mobile-sort">
+            <label for="sort-select">Ordina per</label>
+            <select id="sort-select"></select>
+            <button id="order" class="text-button"></button>
+          </div>
+          <div id="ranking-table">
+            <p class="loading" role="status">Caricamento dei punteggi…</p>
+          </div>
+          <div id="pagination" class="pagination" hidden></div>
+        </div>
+        <div class="attribution">
+          <span>Dati di <a href="https://livebench.ai/" target="_blank" rel="noopener noreferrer">LiveBench</a> rielaborati secondo la licenza <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>. Un punteggio più alto indica prestazioni migliori.</span>
+          <a href="#method">Come funziona il punteggio <svg class="ico"><use href="/assets/icons.svg?v=lang1#arrow-right"/></svg></a>
+        </div>
+      </div>
+    </section>
+    <section id="compare" class="wrap view inner" hidden aria-label="Confronto"></section>
+    <section id="lab" class="wrap view inner" hidden aria-label="Laboratorio"></section>
+    <section id="method" class="wrap view inner" hidden aria-label="Metodo"></section>
+    <noscript><a href="/data/livebench.json">Attiva JavaScript o scarica i dati.</a></noscript>
+  </main>
+  <footer>
+    <details class="wrap privacy">
+      <summary>Uso e privacy<svg aria-hidden="true" class="ico"><use href="/assets/icons.svg?v=lang1#chevron-down"/></svg></summary>
+      <p>I risultati dipendono dalla versione e dalle attività. Cambiare i pesi può modificare la classifica. Versione e istruzioni influenzano il test. Verifica il modello sulle tue attività.</p>
+      <p>I preferiti degli ospiti rimangono nel browser. UniGun sincronizza solo gli ID dei modelli. Puoi importare i preferiti locali e ritrovarli dopo la disconnessione.</p>
+      <p>La valutazione avviene sul dispositivo, senza caricare le risposte. Il browser salva tema, preferiti degli ospiti e 30 test per lingua. Puoi eliminare singoli test o i dati del sito. I preferiti dell’account restano. Non incollare chiavi o dati personali.</p>
+      <p>I servizi esterni elaborano i dati che invii ai loro modelli. Quando riutilizzi i punteggi, indica fonte, licenza e modifiche.</p>
+    </details>
+    <div class="wrap footer-inner">
+      <span>© 2026 GPDdev</span>
+      <a href="https://github.com/GPDdev/bench.hachile.org/issues" target="_blank" rel="noopener noreferrer">Segnala un problema</a>
+    </div>
+  </footer>
+  <aside id="tray" class="compare-tray" aria-label="Modelli selezionati" hidden></aside>
+  <dialog id="modal" aria-labelledby="dialog-title"></dialog>
+  <div class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

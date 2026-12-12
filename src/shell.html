@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="{{locale}}" data-locale="{{lang}}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="{{description}}">
+  <meta name="theme-color" content="#ffffff">
+  <title>{{title}} | Hachile Bench</title>
+  <link rel="canonical" href="{{canonical}}">
+  {{alternates}}
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    try {
+      if (localStorage.getItem('bench-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="/styles.css?v=lang1">
+  <link rel="stylesheet" href="/views.css">
+  <link rel="stylesheet" href="/responsive.css?v=lang1">
+  <link rel="stylesheet" href="/languages.css">
+  <script type="module" src="/src/app.js?v=lang1"></script>
+</head>
+<body>
+  <a href="#main" class="skip">{{skip}}</a>
+  <header class="topbar">
+    <div class="wrap top-inner">
+      <a class="brand" href="#leaderboard" aria-label="Hachile Bench">
+        <img src="/assets/mark.svg" width="39" height="39" alt="">Hachile Bench
+      </a>
+      <nav aria-label="{{nav}}">
+        <a href="#leaderboard" aria-current="page">{{board}}</a>
+        <a href="#compare">{{compare}}<span id="nav-count" hidden></span></a>
+        <a href="#lab">{{lab}}</a>
+        <a href="#method">{{method}}</a>
+      </nav>
+      <div class="utilities">
+        <details id="languages">
+          <summary aria-label="{{language}}" title="{{language}}"><svg aria-hidden="true" class="ico"><use href="/assets/icons.svg?v=lang1#globe"/></svg><span>{{native}}</span><svg aria-hidden="true" class="ico"><use href="/assets/icons.svg?v=lang1#chevron-down"/></svg></summary>
+          <div>{{choices}}</div>
+        </details>
+        <button id="theme" class="icon-button" aria-label="{{dark}}" title="{{dark}}"><svg class="ico"><use href="/assets/icons.svg?v=lang1#moon"/></svg></button>
+        <span class="separator"></span>
+        <a class="icon-button" href="https://github.com/GPDdev/bench.hachile.org" target="_blank" rel="noopener noreferrer" aria-label="{{sourceCode}}" title="GitHub"><img class="mono-logo" src="/assets/github.svg" width="22" height="22" alt=""></a>
+      </div>
+      <div id="unigun"></div>
+    </div>
+  </header>
+  <main id="main">
+    <section id="leaderboard" class="view" aria-labelledby="board-title">
+      <div class="hero">
+        <canvas id="landscape" aria-hidden="true"></canvas>
+        <div class="wrap hero-content">
+          <h1 id="board-title">{{title}}</h1>
+          <p>{{intro}}</p>
+          <div class="facts" id="facts"></div>
+        </div>
+      </div>
+      <div class="wrap board-area">
+        <div class="toolbar">
+          <div class="segments" id="scopes" role="group" aria-label="{{scope}}">
+            <button data-scope="all" aria-pressed="true">{{all}}</button>
+            <button data-scope="open" aria-pressed="false">{{open}}</button>
+            <button data-scope="stars" aria-pressed="false"><svg class="ico"><use href="/assets/icons.svg?v=lang1#star"/></svg>{{stars}}</button>
+          </div>
+          <div class="actions">
+            <label class="search-box"><svg class="ico"><use href="/assets/icons.svg?v=lang1#search"/></svg><input id="search" type="search" aria-label="{{search}}" placeholder="{{search}}" autocomplete="off" maxlength="100"><kbd>/</kbd></label>
+            <button class="control" id="filter" aria-haspopup="dialog"><svg class="ico"><use href="/assets/icons.svg?v=lang1#list-filter"/></svg>{{filter}}</button>
+            <button class="control" id="weight" aria-haspopup="dialog"><svg class="ico"><use href="/assets/icons.svg?v=lang1#sliders-horizontal"/></svg>{{weight}}</button>
+            <button class="control download" id="download" title="{{export}}" aria-label="{{export}}"><svg class="ico"><use href="/assets/icons.svg?v=lang1#download"/></svg></button>
+          </div>
+        </div>
+        <div id="filters" class="applied" hidden></div>
+        <div class="ranking panel">
+          <div id="mobile-sort">
+            <label for="sort-select">{{sort}}</label>
+            <select id="sort-select"></select>
+            <button id="order" class="text-button"></button>
+          </div>
+          <div id="ranking-table">
+            <p class="loading" role="status">{{loading}}</p>
+          </div>
+          <div id="pagination" class="pagination" hidden></div>
+        </div>
+        <div class="attribution">
+          <span>{{attribution}}</span>
+          <a href="#method">{{how}} <svg class="ico"><use href="/assets/icons.svg?v=lang1#arrow-right"/></svg></a>
+        </div>
+      </div>
+    </section>
+    <section id="compare" class="wrap view inner" hidden aria-label="{{compare}}"></section>
+    <section id="lab" class="wrap view inner" hidden aria-label="{{lab}}"></section>
+    <section id="method" class="wrap view inner" hidden aria-label="{{method}}"></section>
+    <noscript><a href="/data/livebench.json">{{noscript}}</a></noscript>
+  </main>
+  <footer>
+    <details class="wrap privacy">
+      <summary>{{privacy}}<svg aria-hidden="true" class="ico"><use href="/assets/icons.svg?v=lang1#chevron-down"/></svg></summary>
+      <p>{{caution}}</p>
+      <p>{{storage}}</p>
+      <p>{{localNote}}</p>
+      <p>{{externalNote}}</p>
+    </details>
+    <div class="wrap footer-inner">
+      <span>© 2026 GPDdev</span>
+      <a href="https://github.com/GPDdev/bench.hachile.org/issues" target="_blank" rel="noopener noreferrer">{{feedback}}</a>
+    </div>
+  </footer>
+  <aside id="tray" class="compare-tray" aria-label="{{selected}}" hidden></aside>
+  <dialog id="modal" aria-labelledby="dialog-title"></dialog>
+  <div class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

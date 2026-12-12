@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ko" data-locale="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="LiveBench 2.0 공개 평가를 바탕으로 주요 언어 모델의 7가지 역량을 비교하세요.">
+  <meta name="theme-color" content="#ffffff">
+  <title>대규모 언어 모델 순위 | Hachile Bench</title>
+  <link rel="canonical" href="https://bench.hachile.org/ko/">
+  <link rel="alternate" hreflang="zh-CN" href="https://bench.hachile.org/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://bench.hachile.org/fz/">
+  <link rel="alternate" hreflang="en" href="https://bench.hachile.org/en/">
+  <link rel="alternate" hreflang="ja" href="https://bench.hachile.org/ja/">
+  <link rel="alternate" hreflang="ko" href="https://bench.hachile.org/ko/">
+  <link rel="alternate" hreflang="de" href="https://bench.hachile.org/de/">
+  <link rel="alternate" hreflang="fr" href="https://bench.hachile.org/fr/">
+  <link rel="alternate" hreflang="it" href="https://bench.hachile.org/it/">
+  <link rel="alternate" hreflang="x-default" href="https://bench.hachile.org/">
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    try {
+      if (localStorage.getItem('bench-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="/styles.css?v=lang1">
+  <link rel="stylesheet" href="/views.css">
+  <link rel="stylesheet" href="/responsive.css?v=lang1">
+  <link rel="stylesheet" href="/languages.css">
+  <script type="module" src="/src/app.js?v=lang1"></script>
+</head>
+<body>
+  <a href="#main" class="skip">본문으로 이동</a>
+  <header class="topbar">
+    <div class="wrap top-inner">
+      <a class="brand" href="#leaderboard" aria-label="Hachile Bench">
+        <img src="/assets/mark.svg" width="39" height="39" alt="">Hachile Bench
+      </a>
+      <nav aria-label="기본 탐색">
+        <a href="#leaderboard" aria-current="page">모델 순위</a>
+        <a href="#compare">모델 비교<span id="nav-count" hidden></span></a>
+        <a href="#lab">평가 실험실</a>
+        <a href="#method">평가 방법</a>
+      </nav>
+      <div class="utilities">
+        <details id="languages">
+          <summary aria-label="언어 전환" title="언어 전환"><svg aria-hidden="true" class="ico"><use href="/assets/icons.svg?v=lang1#globe"/></svg><span>한국어</span><svg aria-hidden="true" class="ico"><use href="/assets/icons.svg?v=lang1#chevron-down"/></svg></summary>
+          <div><a href="/" lang="zh-CN" hreflang="zh-CN">简体中文</a>
+            <a href="/fz/" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a>
+            <a href="/en/" lang="en" hreflang="en">English</a>
+            <a href="/ja/" lang="ja" hreflang="ja">日本語</a>
+            <a href="/ko/" lang="ko" hreflang="ko" aria-current="true">한국어</a>
+            <a href="/de/" lang="de" hreflang="de">Deutsch</a>
+            <a href="/fr/" lang="fr" hreflang="fr">Français</a>
+            <a href="/it/" lang="it" hreflang="it">Italiano</a></div>
+        </details>
+        <button id="theme" class="icon-button" aria-label="다크 모드로 전환" title="다크 모드로 전환"><svg class="ico"><use href="/assets/icons.svg?v=lang1#moon"/></svg></button>
+        <span class="separator"></span>
+        <a class="icon-button" href="https://github.com/GPDdev/bench.hachile.org" target="_blank" rel="noopener noreferrer" aria-label="GitHub에서 소스 보기" title="GitHub"><img class="mono-logo" src="/assets/github.svg" width="22" height="22" alt=""></a>
+      </div>
+      <div id="unigun"></div>
+    </div>
+  </header>
+  <main id="main">
+    <section id="leaderboard" class="view" aria-labelledby="board-title">
+      <div class="hero">
+        <canvas id="landscape" aria-hidden="true"></canvas>
+        <div class="wrap hero-content">
+          <h1 id="board-title">대규모 언어 모델 순위</h1>
+          <p><a href="https://livebench.ai/" target="_blank" rel="noopener noreferrer">LiveBench 2.0<svg aria-hidden="true" class="ico"><use href="/assets/icons.svg#arrow-up-right"/></svg></a> 공개 평가를 바탕으로 주요 언어 모델의 7가지 역량을 비교하세요.</p>
+          <div class="facts" id="facts"></div>
+        </div>
+      </div>
+      <div class="wrap board-area">
+        <div class="toolbar">
+          <div class="segments" id="scopes" role="group" aria-label="모델 범위">
+            <button data-scope="all" aria-pressed="true">전체 모델</button>
+            <button data-scope="open" aria-pressed="false">가중치 공개</button>
+            <button data-scope="stars" aria-pressed="false"><svg class="ico"><use href="/assets/icons.svg?v=lang1#star"/></svg>즐겨찾기</button>
+          </div>
+          <div class="actions">
+            <label class="search-box"><svg class="ico"><use href="/assets/icons.svg?v=lang1#search"/></svg><input id="search" type="search" aria-label="모델 또는 제공사 검색" placeholder="모델 또는 제공사 검색" autocomplete="off" maxlength="100"><kbd>/</kbd></label>
+            <button class="control" id="filter" aria-haspopup="dialog"><svg class="ico"><use href="/assets/icons.svg?v=lang1#list-filter"/></svg>필터</button>
+            <button class="control" id="weight" aria-haspopup="dialog"><svg class="ico"><use href="/assets/icons.svg?v=lang1#sliders-horizontal"/></svg>가중치</button>
+            <button class="control download" id="download" title="필터 결과를 CSV로 내보내기" aria-label="필터 결과를 CSV로 내보내기"><svg class="ico"><use href="/assets/icons.svg?v=lang1#download"/></svg></button>
+          </div>
+        </div>
+        <div id="filters" class="applied" hidden></div>
+        <div class="ranking panel">
+          <div id="mobile-sort">
+            <label for="sort-select">정렬 기준</label>
+            <select id="sort-select"></select>
+            <button id="order" class="text-button"></button>
+          </div>
+          <div id="ranking-table">
+            <p class="loading" role="status">평가 점수 불러오는 중…</p>
+          </div>
+          <div id="pagination" class="pagination" hidden></div>
+        </div>
+        <div class="attribution">
+          <span><a href="https://livebench.ai/" target="_blank" rel="noopener noreferrer">LiveBench</a> 데이터를 <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a>에 따라 정리했습니다. 점수가 높을수록 좋습니다.</span>
+          <a href="#method">채점 방법 보기 <svg class="ico"><use href="/assets/icons.svg?v=lang1#arrow-right"/></svg></a>
+        </div>
+      </div>
+    </section>
+    <section id="compare" class="wrap view inner" hidden aria-label="모델 비교"></section>
+    <section id="lab" class="wrap view inner" hidden aria-label="평가 실험실"></section>
+    <section id="method" class="wrap view inner" hidden aria-label="평가 방법"></section>
+    <noscript><a href="/data/livebench.json">JavaScript를 켜거나 데이터를 다운로드하세요.</a></noscript>
+  </main>
+  <footer>
+    <details class="wrap privacy">
+      <summary>이용 안내 및 개인정보<svg aria-hidden="true" class="ico"><use href="/assets/icons.svg?v=lang1#chevron-down"/></svg></summary>
+      <p>점수는 특정 과제와 버전에 따른 결과입니다. 가중치에 따라 순위가 바뀌고 모델 버전과 지시문이 결과에 영향을 줍니다. 모델을 선택하기 전에 실제 작업으로 확인하세요.</p>
+      <p>비회원 즐겨찾기는 이 브라우저에만 저장됩니다. UniGun은 모델 ID만 동기화합니다. 기존 즐겨찾기를 직접 가져올 수 있으며 로그아웃하면 비회원 목록이 복원됩니다.</p>
+      <p>답변은 업로드하지 않고 기기에서 채점합니다. 브라우저에 테마, 비회원 즐겨찾기, 언어별 최근 30건을 저장합니다. 개별 삭제나 사이트 데이터 삭제가 가능합니다. 계정 즐겨찾기는 유지됩니다. 비밀 키나 개인정보는 입력하지 마세요.</p>
+      <p>외부 모델에 보낸 내용은 해당 서비스가 처리합니다. 공개 점수를 인용할 때 출처, 라이선스와 변경 사항을 표시하세요.</p>
+    </details>
+    <div class="wrap footer-inner">
+      <span>© 2026 GPDdev</span>
+      <a href="https://github.com/GPDdev/bench.hachile.org/issues" target="_blank" rel="noopener noreferrer">문제 신고</a>
+    </div>
+  </footer>
+  <aside id="tray" class="compare-tray" aria-label="선택한 모델" hidden></aside>
+  <dialog id="modal" aria-labelledby="dialog-title"></dialog>
+  <div class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

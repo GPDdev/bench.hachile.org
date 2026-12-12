@@ -188,4 +188,9 @@
     <path d="M18 6 6 18" />
   <path d="m6 6 12 12" />
   </symbol>
+  <symbol id="globe" viewBox="0 0 24 24">
+    <circle cx="12" cy="12" r="10" />
+  <path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20" />
+  <path d="M2 12h20" />
+  </symbol>
 </svg>

@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="ja" data-locale="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="LiveBench 2.0 の公開結果で、主要な言語モデルの性能を 7 分野で比較できます。">
+  <meta name="theme-color" content="#ffffff">
+  <title>大規模言語モデルランキング | Hachile Bench</title>
+  <link rel="canonical" href="https://bench.hachile.org/ja/">
+  <link rel="alternate" hreflang="zh-CN" href="https://bench.hachile.org/">
+  <link rel="alternate" hreflang="zh-Hant" href="https://bench.hachile.org/fz/">
+  <link rel="alternate" hreflang="en" href="https://bench.hachile.org/en/">
+  <link rel="alternate" hreflang="ja" href="https://bench.hachile.org/ja/">
+  <link rel="alternate" hreflang="ko" href="https://bench.hachile.org/ko/">
+  <link rel="alternate" hreflang="de" href="https://bench.hachile.org/de/">
+  <link rel="alternate" hreflang="fr" href="https://bench.hachile.org/fr/">
+  <link rel="alternate" hreflang="it" href="https://bench.hachile.org/it/">
+  <link rel="alternate" hreflang="x-default" href="https://bench.hachile.org/">
+  <link rel="icon" href="/assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" href="/assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <script>
+    try {
+      if (localStorage.getItem('bench-theme') === 'dark') document.documentElement.dataset.theme = 'dark';
+    } catch {}
+  </script>
+  <link rel="stylesheet" href="/styles.css?v=lang1">
+  <link rel="stylesheet" href="/views.css">
+  <link rel="stylesheet" href="/responsive.css?v=lang1">
+  <link rel="stylesheet" href="/languages.css">
+  <script type="module" src="/src/app.js?v=lang1"></script>
+</head>
+<body>
+  <a href="#main" class="skip">本文へ移動</a>
+  <header class="topbar">
+    <div class="wrap top-inner">
+      <a class="brand" href="#leaderboard" aria-label="Hachile Bench">
+        <img src="/assets/mark.svg" width="39" height="39" alt="">Hachile Bench
+      </a>
+      <nav aria-label="メインナビゲーション">
+        <a href="#leaderboard" aria-current="page">ランキング</a>
+        <a href="#compare">モデル比較<span id="nav-count" hidden></span></a>
+        <a href="#lab">評価ラボ</a>
+        <a href="#method">評価方法</a>
+      </nav>
+      <div class="utilities">
+        <details id="languages">
+          <summary aria-label="言語を切り替え" title="言語を切り替え"><svg aria-hidden="true" class="ico"><use href="/assets/icons.svg?v=lang1#globe"/></svg><span>日本語</span><svg aria-hidden="true" class="ico"><use href="/assets/icons.svg?v=lang1#chevron-down"/></svg></summary>
+          <div><a href="/" lang="zh-CN" hreflang="zh-CN">简体中文</a>
+            <a href="/fz/" lang="zh-Hant" hreflang="zh-Hant">繁體中文</a>
+            <a href="/en/" lang="en" hreflang="en">English</a>
+            <a href="/ja/" lang="ja" hreflang="ja" aria-current="true">日本語</a>
+            <a href="/ko/" lang="ko" hreflang="ko">한국어</a>
+            <a href="/de/" lang="de" hreflang="de">Deutsch</a>
+            <a href="/fr/" lang="fr" hreflang="fr">Français</a>
+            <a href="/it/" lang="it" hreflang="it">Italiano</a></div>
+        </details>
+        <button id="theme" class="icon-button" aria-label="ダークモードに切り替え" title="ダークモードに切り替え"><svg class="ico"><use href="/assets/icons.svg?v=lang1#moon"/></svg></button>
+        <span class="separator"></span>
+        <a class="icon-button" href="https://github.com/GPDdev/bench.hachile.org" target="_blank" rel="noopener noreferrer" aria-label="GitHub でソースを見る" title="GitHub"><img class="mono-logo" src="/assets/github.svg" width="22" height="22" alt=""></a>
+      </div>
+      <div id="unigun"></div>
+    </div>
+  </header>
+  <main id="main">
+    <section id="leaderboard" class="view" aria-labelledby="board-title">
+      <div class="hero">
+        <canvas id="landscape" aria-hidden="true"></canvas>
+        <div class="wrap hero-content">
+          <h1 id="board-title">大規模言語モデルランキング</h1>
+          <p><a href="https://livebench.ai/" target="_blank" rel="noopener noreferrer">LiveBench 2.0<svg aria-hidden="true" class="ico"><use href="/assets/icons.svg#arrow-up-right"/></svg></a> の公開結果で、主要な言語モデルの性能を 7 分野で比較できます。</p>
+          <div class="facts" id="facts"></div>
+        </div>
+      </div>
+      <div class="wrap board-area">
+        <div class="toolbar">
+          <div class="segments" id="scopes" role="group" aria-label="表示するモデル">
+            <button data-scope="all" aria-pressed="true">すべて</button>
+            <button data-scope="open" aria-pressed="false">重み公開</button>
+            <button data-scope="stars" aria-pressed="false"><svg class="ico"><use href="/assets/icons.svg?v=lang1#star"/></svg>お気に入り</button>
+          </div>
+          <div class="actions">
+            <label class="search-box"><svg class="ico"><use href="/assets/icons.svg?v=lang1#search"/></svg><input id="search" type="search" aria-label="モデルや提供元を検索" placeholder="モデルや提供元を検索" autocomplete="off" maxlength="100"><kbd>/</kbd></label>
+            <button class="control" id="filter" aria-haspopup="dialog"><svg class="ico"><use href="/assets/icons.svg?v=lang1#list-filter"/></svg>絞り込み</button>
+            <button class="control" id="weight" aria-haspopup="dialog"><svg class="ico"><use href="/assets/icons.svg?v=lang1#sliders-horizontal"/></svg>重み設定</button>
+            <button class="control download" id="download" title="絞り込み結果を CSV で保存" aria-label="絞り込み結果を CSV で保存"><svg class="ico"><use href="/assets/icons.svg?v=lang1#download"/></svg></button>
+          </div>
+        </div>
+        <div id="filters" class="applied" hidden></div>
+        <div class="ranking panel">
+          <div id="mobile-sort">
+            <label for="sort-select">並べ替え</label>
+            <select id="sort-select"></select>
+            <button id="order" class="text-button"></button>
+          </div>
+          <div id="ranking-table">
+            <p class="loading" role="status">評価結果を読み込み中…</p>
+          </div>
+          <div id="pagination" class="pagination" hidden></div>
+        </div>
+        <div class="attribution">
+          <span><a href="https://livebench.ai/" target="_blank" rel="noopener noreferrer">LiveBench</a> のデータを <a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener noreferrer">CC BY 4.0</a> に基づき整理しました。高いほど優れた成績です。</span>
+          <a href="#method">採点方法を見る <svg class="ico"><use href="/assets/icons.svg?v=lang1#arrow-right"/></svg></a>
+        </div>
+      </div>
+    </section>
+    <section id="compare" class="wrap view inner" hidden aria-label="モデル比較"></section>
+    <section id="lab" class="wrap view inner" hidden aria-label="評価ラボ"></section>
+    <section id="method" class="wrap view inner" hidden aria-label="評価方法"></section>
+    <noscript><a href="/data/livebench.json">JavaScript を有効にするか、データを保存してください。</a></noscript>
+  </main>
+  <footer>
+    <details class="wrap privacy">
+      <summary>利用上の注意とプライバシー<svg aria-hidden="true" class="ico"><use href="/assets/icons.svg?v=lang1#chevron-down"/></svg></summary>
+      <p>スコアは特定の問題とバージョンでの結果です。重みにより順位が、モデルの版や指示により結果が変わります。選ぶ際は実際の作業でも確かめてください。</p>
+      <p>ゲストのお気に入りはこのブラウザに保存されます。UniGun はモデル ID だけを同期します。ゲスト分を手動で取り込み、ログアウトすれば元の一覧に戻れます。</p>
+      <p>採点は端末内で行い、回答は送信しません。テーマ、ゲストのお気に入り、言語別に直近 30 件の結果を保存します。個別の削除やサイトデータの消去ができます。アカウントのお気に入りは残ります。秘密鍵や個人情報を貼り付けないでください。</p>
+      <p>外部モデルに送った内容は各サービスが処理します。公開得点を引用する際は出典、ライセンス、変更点を記載してください。</p>
+    </details>
+    <div class="wrap footer-inner">
+      <span>© 2026 GPDdev</span>
+      <a href="https://github.com/GPDdev/bench.hachile.org/issues" target="_blank" rel="noopener noreferrer">問題を報告</a>
+    </div>
+  </footer>
+  <aside id="tray" class="compare-tray" aria-label="選択中のモデル" hidden></aside>
+  <dialog id="modal" aria-labelledby="dialog-title"></dialog>
+  <div class="toast" role="status" aria-live="polite" hidden></div>
+</body>
+</html>

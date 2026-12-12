@@ -1,7 +1,8 @@
+import { t } from './i18n.js';
 export const $ = selector => document.querySelector(selector);
 
 export function icon(name, extra = '') {
-  return `<svg aria-hidden="true" class="ico ${extra}"><use href="./assets/icons.svg#${name}"/></svg>`;
+  return `<svg aria-hidden="true" class="ico ${extra}"><use href="/assets/icons.svg?v=lang1#${name}"/></svg>`;
 }
 
 export function escapeText(value) {
@@ -22,7 +23,7 @@ export function logo(model) {
   if (!file) {
     return `<span class="initials" aria-hidden="true">${model.org === 'Abacus.AI' ? 'A' : 'TM'}</span>`;
   }
-  return `<img alt="" class="model-icon ${mono.has(file) ? 'mono-logo' : ''}" src="./assets/models/${file}.svg" width="29" height="29">`;
+  return `<img alt="" class="model-icon ${mono.has(file) ? 'mono-logo' : ''}" src="/assets/models/${file}.svg" width="29" height="29">`;
 }
 
 export function identity(model) {
@@ -42,7 +43,7 @@ export function save(key, value) {
   try {
     localStorage.setItem(key, JSON.stringify(value));
   } catch {
-    notify('当前浏览器无法保存，刷新后将丢失本次更改');
+    notify(t.noStorage);
   }
 }
 
@@ -60,7 +61,7 @@ export async function copy(text, feedback) {
     await navigator.clipboard.writeText(text);
     notify(feedback);
   } catch {
-    openDialog('复制内容', `<textarea id="manual-copy" rows="7" readonly aria-label="待复制内容">${escapeText(text)}</textarea>`);
+    openDialog(t.copyContent, `<textarea id="manual-copy" rows="7" readonly aria-label="${t.copyContent}">${escapeText(text)}</textarea>`);
     $('#manual-copy').select();
   }
 }
@@ -68,7 +69,7 @@ export async function copy(text, feedback) {
 export function openDialog(title, content) {
   const modal = $('#modal');
   modal.innerHTML = `<header><h2 id="dialog-title">${escapeText(title)}</h2>
-    <button class="icon-button" aria-label="关闭" data-dismiss>${icon('x')}</button></header>${content}`;
+    <button class="icon-button" aria-label="${t.close}" data-dismiss>${icon('x')}</button></header>${content}`;
   modal.querySelector('[data-dismiss]').onclick = () => modal.close();
   if (!modal.open) modal.showModal();
   modal.scrollTop = 0;

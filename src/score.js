@@ -1,15 +1,16 @@
+import { t } from './i18n.js';
 export const dimensions = [
-  ['reasoning', '推理', '逻辑关系、空间推断和对他人认知的判断。'],
-  ['coding', '编程', '在真实代码库中修复问题，并验证已有功能。'],
-  ['long_agentic', '智能体', '长时间规划与执行，持续处理需求变化和多步任务。'],
-  ['data_analysis', '数据分析', '在表格中识别变化、关联字段或转换数据格式。'],
-  ['research', '研究', '依据开放式任务撰写报告，按评分细则检查结果。'],
-  ['browser', '浏览器', '通过浏览器在网页应用中完成多步操作。'],
-  ['design', '设计', '制作演示文稿、PDF 和文档，检查视觉呈现与版式结构。'],
+  ['reasoning', t.reasoning, t.taskReasoning],
+  ['coding', t.coding, t.taskCoding],
+  ['long_agentic', t.long_agentic, t.taskAgent],
+  ['data_analysis', t.data_analysis, t.taskData],
+  ['research', t.research, t.taskResearch],
+  ['browser', t.browser, t.taskBrowser],
+  ['design', t.design, t.taskDesign],
 ];
 
 export const keys = dimensions.map(([key]) => key);
-export const label = Object.fromEntries([['overall', '综合得分'], ...dimensions]);
+export const label = Object.fromEntries([['overall', t.overall], ...dimensions]);
 
 export function weightedScore(scores, weights) {
   let sum = 0;
@@ -62,10 +63,10 @@ export function format(value) {
 }
 
 export function csvFor(rows, weights) {
-  const fields = ['排名', '模型', '机构', '权重公开', weights ? '自定义得分' : '综合得分', ...keys.map(key => label[key])];
-  if (weights) fields.push('自定义权重');
+  const fields = [t.rank, t.model, t.provider, t.open, weights ? t.custom : t.overall, ...keys.map(key => label[key])];
+  if (weights) fields.push(t.customWeights);
   const lines = rows.map(row => {
-    const values = [row.rank, row.name, row.org, row.open ? '是' : '否', format(row.overall), ...keys.map(key => format(row.scores[key]))];
+    const values = [row.rank, row.name, row.org, row.open ? t.yes : t.no, format(row.overall), ...keys.map(key => format(row.scores[key]))];
     if (weights) values.push(keys.map(k => label[k] + '=' + weights[k]).join(' / '));
     return values;
   });

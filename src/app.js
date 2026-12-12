@@ -1,14 +1,15 @@
-import { $, icon } from './common.js';
+import { t, bindLanguageMenu } from './i18n.js';
+import { $, icon } from './common.js?v=lang1';
 import { drawLandscape } from './landscape.js';
-import { createBoard } from './board.js?v=ug1';
-import { startLab } from './lab.js';
+import { createBoard } from './board.js?v=lang1';
+import { startLab } from './lab.js?v=lang1';
 
-const routes = { leaderboard: '大模型能力排行榜', compare: '模型对比', lab: '评测实验室', method: '评测说明' };
+const routes = { leaderboard: t.title, compare: t.compare, lab: t.lab, method: t.method };
 
 function themeButton() {
   const dark = document.documentElement.dataset.theme === 'dark';
   $('#theme').innerHTML = icon(dark ? 'sun' : 'moon');
-  $('#theme').title = dark ? '切换到浅色模式' : '切换到深色模式';
+  $('#theme').title = dark ? t.light : t.dark;
   $('#theme').setAttribute('aria-label', $('#theme').title);
   $('meta[name="theme-color"]').content = dark ? '#121628' : '#ffffff';
 }
@@ -21,11 +22,15 @@ $('#theme').onclick = () => {
 };
 themeButton();
 
+let languageHash = () => location.hash;
+bindLanguageMenu(() => languageHash());
+
 async function boot() {
-  const response = await fetch('./data/livebench.json');
+  const response = await fetch('/data/livebench.json');
   if (!response.ok) throw new Error('Unable to load the public leaderboard snapshot');
   const data = await response.json();
-  const showBoard = createBoard(data);
+  const { showBoard, switchHash } = createBoard(data);
+  languageHash = switchHash;
   startLab();
   function route() {
     const [name, query] = location.hash.slice(1).split('?');
@@ -46,6 +51,6 @@ async function boot() {
 
 boot().catch(error => {
   console.error(error);
-  $('#ranking-table').innerHTML = '<div class="empty"><h3>数据加载失败</h3><p>请检查网络后重试。</p><button class="control">重新加载</button></div>';
+  $('#ranking-table').innerHTML = `<div class="empty"><h3>${t.loadError}</h3><p>${t.checkNetwork}</p><button class="control">${t.reload}</button></div>`;
   $('#ranking-table button').onclick = () => location.reload();
 });
