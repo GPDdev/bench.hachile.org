@@ -1,0 +1,11 @@
+{
+  "name": "hachile-bench",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Hachile Bench 大模型能力排行榜、模型对比与中文本地评测",
+  "scripts": {
+    "test": "node --test"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,63 @@
+# Hachile Bench
+
+<div align="center"><img alt="Tests: Node" src="https://img.shields.io/badge/tests-node%20test-blue"><img alt="License: MIT" src="https://img.shields.io/badge/license-MIT-green"><img alt="Version: 1.0.0" src="https://img.shields.io/badge/version-1.0.0-lightgrey"><img alt="Language: JavaScript" src="https://img.shields.io/badge/language-JavaScript-orange"></div>
+
+[打开排行榜](https://bench.hachile.org/) / [对比模型](https://bench.hachile.org/#compare) / [中文自测](https://bench.hachile.org/#lab) / [评测说明](https://bench.hachile.org/#method)
+
+## 目录
+
+- [介绍](#介绍)
+- [本地预览](#本地预览)
+- [使用](#使用)
+- [数据与评分](#数据与评分)
+- [参与贡献](#参与贡献)
+- [许可证](#许可证)
+
+## 介绍
+
+Hachile Bench 以中文展示大语言模型在推理、编程、智能体、数据分析、研究、浏览器和设计任务中的得分。可以按自己的使用习惯调整七项权重，也可以给不同模型发同一套中文题，在浏览器里比较结果。
+
+榜单采用 [LiveBench 2.0](https://livebench.ai/) 的 2026-11-06 版数据，共 17 家机构、47 个模型。本站使用固定快照，数据随仓库更新。
+
+## 本地预览
+
+在项目根目录用 Python 3 启动静态文件服务。
+
+```sh
+python -m http.server 8000 --bind 127.0.0.1
+```
+
+访问 [http://127.0.0.1:8000/](http://127.0.0.1:8000/)。页面使用 ES 模块和相对路径读取 JSON，直接双击 HTML 无法正常加载榜单。生产环境通过 GitHub Pages 发布 `main` 分支根目录，域名写在 `CNAME` 中。
+
+使用 Node.js 22 或更新版本执行测试。运行和测试均无需安装 npm 依赖。
+
+```sh
+npm test
+```
+
+## 使用
+
+- **模型榜单**　按 `/` 搜索模型或机构。可筛选开放权重模型、选择机构或标星收藏。点击列名切换排序，手机上使用表格上方的排序菜单。筛选保留全榜名次，CSV 导出包含匹配的全部分页。
+- **模型对比**　在榜单点加号选择 2 到 4 个模型。雷达图和明细表使用同一组分数。复制的链接包含模型标识和自定义权重。
+- **评测实验室**　复制 Hachile-12 v1 的全部题目，发到待测模型的新对话。输入模型名称并粘贴返回的 12 项 JSON 数组，查看得分和逐题解析。评分器只解析答案，不执行返回内容。
+- **本地记录**　主题、收藏和最近 30 次自测记录使用浏览器本地存储。可逐条删除自测记录。清除站点数据会移除这些偏好和记录。实验室不接收 API 密钥，也不把回答上传到排行榜。
+
+## 数据与评分
+
+[榜单文件](data/livebench.json) 于 2026-12-13 整理自 [LiveBench 公开成绩](https://livebench.ai/data/20261106/table.csv)、[权重](https://livebench.ai/data/20261106/categories.json)及[评测注释](https://livebench.ai/data/20261106/notes.json)。本站将数据整理为 JSON，补充了中文类别说明和按需重新加权的功能。
+
+- 默认使用来源公布的综合分和同分顺序。智能体权重为 2，编程和设计各为 1.5，其余各为 1。
+- 自定义分为各项分数与相应权重的乘积之和除以有效权重之和。零分有效，权重设为零可排除该项。至少要保留一个正权重。
+- 自测题覆盖逻辑推理、数据计算、代码理解和指令遵循。去除首尾空白后按标准答案逐题比对，按正确率折算为百分制。题量有限，成绩仅供同题比较，独立于公开榜单。
+
+## 参与贡献
+
+请通过 [Issues](https://github.com/GPDdev/bench.hachile.org/issues) 提交问题，标明评测版本、模型全名、对应分项和复现步骤。数据更正请附公开来源。
+
+更新快照时保留来源、版本日期和权重，逐项核对成绩与排序，并更新 `test/bench.test.js` 的快照断言。调整 `src/questions.js` 的答案或评分规则时需更新题组版本，避免混淆新旧成绩。提交前运行测试，并检查手机和桌面的四个页面。
+
+## 许可证
+
+本站原创代码和题组使用 [MIT 许可证](LICENSE)。LiveBench 成绩沿用[数据来源的许可说明](https://github.com/LiveBench/LiveBench#license)，按 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) 署名使用。
+
+第三方资源分别见 [Inter 字体](licenses/inter.txt)、[Lucide 图标](licenses/lucide.txt)和 [Lobe Icons](licenses/lobe-icons.txt)。各产品名称及标识归相应权利人所有。
