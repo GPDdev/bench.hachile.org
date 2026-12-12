@@ -54,6 +54,14 @@ test('comparison URL weights reject malformed or empty choices, and ignore missi
   assert.equal(weightedScore({}, weights), null);
 });
 
+test('favorite model IDs include version dots and select only known leaderboard entries', () => {
+  const dotted = models.find(model => model.id.includes('.'));
+  assert.ok(dotted);
+  const stars = new Set([dotted.id, 'unknown-local-model']);
+  const saved = filterModels(models, { ...options, scope: 'stars', stars });
+  assert.deepEqual(saved.map(model => model.id), [dotted.id]);
+});
+
 test('CSV includes every filtered result, quoted names and the active weights', () => {
   const rows = rankModels(models, {});
   const csv = csvFor(rows);

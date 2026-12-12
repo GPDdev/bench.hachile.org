@@ -89,6 +89,18 @@ nav a[aria-current] { font-weight: 700; }
 nav a[aria-current]::after { content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 3px; background: var(--accent); border-radius: 3px 3px 0 0; }
 #nav-count { background: var(--accent-soft); color: var(--accent); min-width: 18px; padding: 0 4px; line-height: 18px; text-align: center; border-radius: 10px; font-size: 11px; }
 .utilities { margin-left: auto; gap: 13px; }
+#unigun:empty { display: none; }
+.top-inner:has(#unigun:not(:empty)) { gap: clamp(20px, 3.2vw, 48px); height: auto; min-height: 73px; }
+.top-inner:has(#unigun:not(:empty)) nav { flex-shrink: 0; white-space: nowrap; }
+.ug-account {
+  display: flex; align-items: center; justify-content: flex-end; gap: 4px 12px; flex-wrap: wrap;
+  min-width: 0; max-width: 340px; padding-block: 6px; font-size: 13px;
+}
+.ug-account button, .ug-user { font-weight: 600; min-height: 34px; color: var(--accent); }
+.ug-login, .ug-import { background: var(--accent-soft); padding: 6px 12px; border-radius: 8px; }
+.ug-account button:hover, .ug-user:hover { color: var(--accent-strong); text-decoration: underline; }
+.ug-user { max-width: min(10em, 100%); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 34px; }
+.ug-account .ug-disconnect, .ug-status { color: var(--muted); }
 .separator { width: 1px; height: 20px; background: var(--line); }
 .icon-button, .text-button, .control, .primary, .add, .segments button, .add-model {
   display: inline-flex; align-items: center; justify-content: center; gap: 7px; white-space: nowrap; font-weight: 550;

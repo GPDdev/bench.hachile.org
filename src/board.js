@@ -1,7 +1,8 @@
-import { $, copy, escapeText, icon, identity, logo, notify, openDialog, readList, save } from './common.js';
+import { $, copy, escapeText, icon, identity, logo, notify, openDialog, readList } from './common.js';
+import { mountUniGun } from '../unigun.js';
 import { csvFor, dimensions, filterModels, format, keys, label, parseWeights, rankModels } from './score.js';
 import { drawLandscape } from './landscape.js';
-import { renderComparison, renderMethod } from './compare.js';
+import { renderComparison, renderMethod } from './compare.js?v=ug1';
 
 const pageSize = 15;
 const storageKey = 'hachile-bench-stars-v1';
@@ -20,9 +21,8 @@ export function createBoard(data) {
   const { models, release } = data;
   const providers = [...new Set(models.map(m => m.org))].sort((a, b) => a.localeCompare(b));
   const byId = new Map(models.map(m => [m.id, m]));
-  const stars = new Set(readList(storageKey).filter(id => byId.has(id)));
   const state = {
-    query: '', scope: 'all', orgs: new Set(), stars, metric: 'overall',
+    query: '', scope: 'all', orgs: new Set(), stars: null, metric: 'overall',
     ascending: false, weights: null, page: 1,
   };
   let selection = [];
@@ -30,6 +30,20 @@ export function createBoard(data) {
   const modal = $('#modal');
   const best = Object.fromEntries(keys.map(key => [key, Math.max(...models.map(model => model.scores[key]))]));
   const sourceName = () => state.weights ? '自定义分' : label.overall;
+  const account = mountUniGun({
+    site: 'bench', root: $('#unigun'), lang: document.documentElement.dataset.locale || 'zh',
+    read: () => readList(storageKey),
+    write: ids => localStorage.setItem(storageKey, JSON.stringify(ids)),
+    valid: id => byId.has(id),
+    onChange(ids) {
+      const initial = !state.stars;
+      state.stars = ids;
+      if (initial || $('#leaderboard').hidden) return;
+      const star = $('#star-action');
+      if (modal.open && star) star.innerHTML = starLabel(star.dataset.model);
+      render();
+    },
+  });
 
   const facts = [
     ['boxes', models.length, '个模型'], ['building-2', providers.length, '家机构'],
@@ -71,7 +85,7 @@ export function createBoard(data) {
   }
 
   function rowHtml(model) {
-    const favorite = stars.has(model.id);
+    const favorite = state.stars.has(model.id);
     const picked = selection.includes(model.id);
     const starText = favorite ? '取消收藏' : '收藏模型';
     const pickText = picked ? '移出对比' : '加入对比';
@@ -107,10 +121,10 @@ export function createBoard(data) {
     $('#sort-select').innerHTML = Object.entries(metricNames).map(([key, name]) =>
       `<option value="${key}" ${key === state.metric ? 'selected' : ''}>${name}</option>`).join('');
     $('#order').innerHTML = state.ascending ? `${icon('arrow-up')}升序` : `${icon('arrow-down')}降序`;
-    const favoriteEmpty = state.scope === 'stars' && !stars.size;
+    const favoriteEmpty = state.scope === 'stars' && !state.stars.size;
     const empty = `<div class="empty"><div>${icon(favoriteEmpty ? 'star' : 'search')}</div>
       <h3>${favoriteEmpty ? '还没有收藏的模型' : '没有符合条件的模型'}</h3>
-      <p>${favoriteEmpty ? '点模型旁的星标，即可在这台设备上收藏。' : '换个关键词，或调整机构和模型范围。'}</p>
+      <p>${favoriteEmpty ? '点模型旁的星标，即可收藏模型。' : '换个关键词，或调整机构和模型范围。'}</p>
       <button class="control" data-clear="filter">查看全部模型</button></div>`;
     $('#ranking-table').innerHTML = visible.length ? `<table class="scores">
       <caption class="sr-only">LiveBench ${release}，按${metricNames[state.metric]}${state.ascending ? '升' : '降'}序</caption>
@@ -133,6 +147,8 @@ export function createBoard(data) {
   }
 
   function update(fields) {
+    if (fields.scope === 'stars') history.replaceState(null, '', '#stars');
+    else if (fields.scope && state.scope === 'stars') history.replaceState(null, '', '#leaderboard');
     Object.assign(state, { page: 1 }, fields);
     render();
   }
@@ -169,18 +185,19 @@ export function createBoard(data) {
     render();
   }
 
-  function toggleStar(id) {
-    if (stars.has(id)) stars.delete(id);
-    else stars.add(id);
-    save(storageKey, [...stars]);
-    render();
-    notify(stars.has(id) ? '已收藏到本机' : '已取消收藏');
+  async function toggleStar(id) {
+    if (!await account.toggle(id)) return;
+    if (!state.stars.has(id)) notify('已取消收藏');
+    else notify(account.user ? '已收藏到 UniGun' : '已收藏到本机');
+  }
+
+  function starLabel(id) {
+    return icon('star') + (state.stars.has(id) ? '取消收藏' : '收藏模型');
   }
 
   function showModel(id) {
     const row = rows.find(model => model.id === id);
     const added = selection.includes(id);
-    const favorite = stars.has(id);
     openDialog('模型详情', `<div class="detail-head">
         <div class="model-cell">${identity(row)}</div>
         <div class="detail-points"><strong>${format(row.overall)}</strong><small>${sourceName()}</small></div>
@@ -188,7 +205,7 @@ export function createBoard(data) {
       <div class="detail-meta"><span>${row.open ? '开放权重' : '未标注开放权重'}</span> <span>LiveBench ${release}</span></div>
       <div class="detail-bars">${dimensions.map(([key, name, explanation]) =>
         `<div title="${explanation}"><span>${name}</span>${scoreBar(row.scores[key])}</div>`).join('')}</div>
-      <div class="dialog-actions"><button id="star-action" class="control">${icon('star')}${favorite ? '取消收藏' : '收藏模型'}</button>
+      <div class="dialog-actions"><button id="star-action" data-model="${id}" class="control">${starLabel(id)}</button>
       <button id="compare-action" class="primary">${icon(added ? 'check' : 'plus')}${added ? '移出对比' : '加入对比'}</button></div>`);
     $('#star-action').onclick = () => { toggleStar(id); modal.close(); };
     $('#compare-action').onclick = () => { toggleSelection(id); modal.close(); };
@@ -311,7 +328,7 @@ export function createBoard(data) {
   $('#leaderboard').addEventListener('click', handleClick);
   $('#tray').addEventListener('click', handleClick);
   renderMethod(data);
-  return function showBoard(view, params) {
+  return function showBoard(view, params, showStars) {
     if (view === 'compare') {
       if (params.has('models')) {
         selection = [...new Set(params.get('models').split(',').filter(id => byId.has(id)))].slice(0, maxSelection);
@@ -321,6 +338,8 @@ export function createBoard(data) {
       }
       renderCompare();
     } else if (view === 'leaderboard') {
+      if (showStars) state.scope = 'stars';
+      else if (state.scope === 'stars') state.scope = 'all';
       render();
     } else {
       renderTray();

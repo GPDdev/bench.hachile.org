@@ -1,6 +1,6 @@
 import { $, icon } from './common.js';
 import { drawLandscape } from './landscape.js';
-import { createBoard } from './board.js';
+import { createBoard } from './board.js?v=ug1';
 import { startLab } from './lab.js';
 
 const routes = { leaderboard: '大模型能力排行榜', compare: '模型对比', lab: '评测实验室', method: '评测说明' };
@@ -37,7 +37,7 @@ async function boot() {
       if (link.hash === '#' + current) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
     }
-    showBoard(current, new URLSearchParams(query));
+    showBoard(current, new URLSearchParams(query), name === 'stars');
     if (name !== 'main') window.scrollTo(0, 0);
   }
   route();

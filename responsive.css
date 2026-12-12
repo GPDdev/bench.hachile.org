@@ -11,6 +11,12 @@
   .hero-content { padding-block: 45px; }
   .facts span + span::before { margin: 0 13px; }
 }
+@media (max-width: 1280px) {
+  .top-inner:has(#unigun:not(:empty)) { gap: 14px; }
+  .top-inner:has(#unigun:not(:empty)) nav { gap: 14px; }
+  .ug-user { max-width: 7em; }
+  .ug-account { column-gap: 8px; }
+}
 @media (max-width: 1023px) {
   .wrap { width: 92%; }
   .top-inner { gap: 40px; }
@@ -41,6 +47,14 @@
   .compare-tray { gap: 12px; }
   .chosen button span:not(.initials) { display: none; }
   .chosen button { gap: 2px; padding: 6px; }
+}
+@media (max-width: 995px) {
+  .top-inner:has(#unigun:not(:empty)) { flex-wrap: wrap; padding-top: 12px; gap: 4px 10px; }
+  .top-inner:has(#unigun:not(:empty)) nav { order: 3; width: 100%; height: 47px; justify-content: space-between; gap: 4px; }
+  .ug-account { max-width: 100%; padding: 2px 0; }
+}
+@media (max-width: 640px) {
+  .ug-account:has(.ug-user, .ug-status:not(:only-child)) { width: 100%; justify-content: center; }
 }
 @media (max-width: 840px) {
   .top-inner { gap: 20px; }
@@ -104,6 +118,7 @@
   .detail-head .model-cell, .detail-head { gap: 8px; }
 }
 @media (max-width: 510px) {
+  .ug-account { width: 100%; justify-content: center; }
   .hero p { max-width: 68%; font-size: 13px; }
   .hero p span { display: block; }
   #landscape { mask-image: linear-gradient(90deg, transparent 23%, #0003 43%, #000 81%); }

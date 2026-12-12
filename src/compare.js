@@ -140,7 +140,8 @@ export function renderMethod(data) {
         <section class="panel prose">
           <h2>评测实验室</h2>
           <p>实验室采用 Hachile 编写的中文题组，按标准答案自动评分。题目和分数独立于 LiveBench，适合用同一份提示词快速比较模型表现。</p>
-          <p>收藏和自测记录仅保存在此浏览器。清除网站数据后，记录会一并删除。</p>
+          <p>访客收藏仅保存在此浏览器。登录 UniGun 后只同步收藏的模型编号，原有收藏可手动导入。退出本站后恢复访客收藏。</p>
+          <p>自测记录和答案只保存在本机。清除网站数据会删除访客收藏和自测记录。</p>
           <a href="#lab" class="text-button">进入实验室 ${icon('arrow-right')}</a>
         </section>
       </aside>
